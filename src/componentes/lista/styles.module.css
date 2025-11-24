@@ -1,0 +1,81 @@
+.listaContainer {
+  width: 100%;
+}
+
+.tituloSecao {
+  font-size: 12px;
+  color: var(--text-secondary);
+  letter-spacing: 1.5px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.listaItems {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-radius: 8px;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+
+.item:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.index {
+  font-family: monospace;
+  color: var(--text-secondary);
+  margin-right: 16px;
+  font-size: 14px;
+  width: 20px;
+}
+
+/* O play substitui o numero no hover */
+.playBtn {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  margin-right: 16px;
+  width: 20px;
+  font-size: 12px;
+}
+
+.item:hover .index { display: none; }
+.item:hover .playBtn { display: block; }
+
+.thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  background-size: cover;
+  background-color: #333;
+  margin-right: 16px;
+}
+
+.info {
+  flex: 1;
+}
+
+.nome {
+  font-size: 14px;
+  color: white;
+  margin-bottom: 4px;
+}
+
+.artista {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.meta {
+  font-size: 12px;
+  color: var(--text-secondary);
+}

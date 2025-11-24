@@ -1,141 +1,187 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
-
-  --text-primary: #000;
-  --text-secondary: #666;
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
-
+.container {
   display: flex;
-  min-height: 100vh;
+  width: 100vw;
+  height: 100vh;
+  background-color: #050511; /* O tom exato de azul quase preto */
+  color: #fff;
+  overflow: hidden;
+  position: relative;
+  font-family: 'Inter', sans-serif; /* Certifique-se de que a fonte padrão seja sem serifa */
+}
+
+/* --- Curvas de Fundo (Simuladas com Bordas Gigantes) --- */
+.bgCurveLarge {
+  position: absolute;
+  top: -10%;
+  right: -25%;
+  width: 90vh;
+  height: 140vh;
+  border: 1px solid #7B3EF5;
+  border-radius: 50%;
+  opacity: 1;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bgCurveSmall {
+  position: absolute;
+  top: 15%;
+  left: 20%;
+  width: 600px;
+  height: 600px;
+  border: 1px solid #7B3EF5;
+  border-radius: 50%;
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+  display: none; /* O print mostra apenas a curva grande claramente */
+}
+
+/* --- Coluna Esquerda (Texto) --- */
+.leftColumn {
+  flex: 0.8; /* Ocupa um pouco menos da metade */
+  padding-left: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 10;
+  position: relative;
+}
+
+.title {
+  font-size: 64px;
+  font-weight: 400; /* A fonte no print é fina/regular */
+  letter-spacing: -1px;
+  line-height: 1;
+  position: relative;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+/* A linha curva embaixo do TuneSpace */
+.titleUnderline {
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  border-bottom: 1px solid #7B3EF5;
+  border-radius: 0 0 50% 50%; /* Faz a curva */
+  transform: scaleY(0.5);
+}
+
+.subtitle {
+  font-size: 20px;
+  color: #3B3B4F; /* Cinza escuro quase roxo */
+  font-weight: 400;
+  margin-top: 10px;
+  margin-bottom: 60px;
+}
+
+.textContent p {
+  font-size: 26px; /* Texto grande como no print */
+  line-height: 1.4;
+  color: #CFCFD5;
+  font-weight: 300;
+  margin-bottom: 40px;
+  max-width: 600px;
+}
+
+.pinkText {
+  color: #FF66C4; /* Rosa Neon exato */
+}
+
+.linkAcesse {
+  display: block;
+  font-size: 20px;
+  color: #fff;
+  text-decoration: none;
+  margin-top: 20px;
+  margin-left: 140px; /* Deslocado para a direita como no print */
+}
+
+/* --- Criadores (Bottom Left) --- */
+.creatorsArea {
+  position: absolute;
+  bottom: 40px;
+  left: 80px;
+}
+
+.creatorLabel {
+  display: block;
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.avatars {
+  display: flex;
+  gap: 10px;
+}
+
+.avatar {
+  width: 45px;
+  height: 45px;
+  background-color: #333;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+}
+
+/* --- Coluna Direita (Imagens) --- */
+.rightColumn {
+  flex: 1.2;
+  position: relative;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
 }
 
-.main {
-  display: flex;
-  min-height: 100vh;
+.imagesContainer {
+  position: relative;
   width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
+  height: 100%;
+  /* Rotação geral do grupo de imagens */
+  transform: rotate(-12deg) translateX(50px); 
 }
 
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
+.cardImage {
+  position: absolute;
+  background-size: cover;
+  background-position: center;
+  border-radius: 20px;
+  border: 1px solid rgba(123, 62, 245, 0.3); /* Borda roxa sutil */
+  filter: grayscale(100%); /* Deixa as fotos preto e branco igual ao design */
+  box-shadow: 0 20px 50px rgba(0,0,0,0.8);
 }
 
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
+/* POSIÇÕES INDIVIDUAIS (Ajuste Fino) */
+
+/* Foto CBJR (Topo) */
+.imgTop {
+  width: 520px;
+  height: 400px;
+  top: 5%;
+  right: 25%;
+  z-index: 1;
 }
 
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
+/* Foto Matue (Meio) */
+.imgMiddle {
+  width: 420px;
+  height: 320px;
+  top: 35%;
+  right: 15%;
+  z-index: 2;
+  transform: translateX(40px); /* Empurra um pouco pra direita */
 }
 
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
-}
-
-.ctas a {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
-}
-
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
-}
-
-a.secondary {
-  border-color: var(--button-secondary-border);
-}
-
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
-
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
-}
-
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
-  }
-
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
-  }
-
-  .page {
-    --background: #000;
-    --foreground: #000;
-
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
-  }
+/* Foto Cabelinho (Baixo/Maior) */
+.imgBottom {
+  width: 380px;
+  height: 410px;
+  bottom: 5%;
+  right: 20%;
+  z-index: 3;
+  border-color: #7B3EF5; /* Essa borda parece mais forte no print */
 }

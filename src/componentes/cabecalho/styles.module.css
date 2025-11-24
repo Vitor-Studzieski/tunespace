@@ -1,0 +1,46 @@
+.sidebar {
+  width: var(--sidebar-width);
+  height: 100%;
+  background-color: #181020; /* Tom marrom escuro/preto do print */
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.sectionTitle {
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.navGroup ul {
+  list-style: none;
+}
+
+.navGroup li {
+  margin-bottom: 24px;
+}
+
+.navGroup a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.navGroup a:hover, .activeLink {
+  opacity: 1;
+  font-weight: 700;
+}
+
+.icon {
+  font-size: 18px;
+}

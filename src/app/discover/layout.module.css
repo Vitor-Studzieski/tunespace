@@ -1,0 +1,13 @@
+.dashboardContainer {
+  display: flex;
+  height: 100vh;
+  background-color: var(--bg-main);
+  overflow: hidden; /* O scroll será apenas no mainContent */
+}
+
+.mainContent {
+  flex: 1; /* Ocupa todo o espaço restante ao lado da sidebar */
+  overflow-y: auto; /* Permite rolar o conteúdo */
+  padding-bottom: 100px; /* Espaço para o player não cobrir o fim da lista */
+  position: relative;
+}

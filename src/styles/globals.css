@@ -1,0 +1,30 @@
+:root {
+  /* Paleta de Cores extraída do Figma */
+  --bg-main: #090916;      /* Fundo mais escuro */
+  --bg-secondary: #131326; /* Fundo de cards/sidebar */
+  --accent-purple: #7B3EF5; /* Roxo Neon */
+  --accent-pink: #D64669;   /* Detalhes em rosa/vermelho */
+  --text-primary: #FFFFFF;
+  --text-secondary: #8B8B9B;
+  
+  /* Medidas do Layout */
+  --sidebar-width: 240px;
+  --player-height: 90px;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: sans-serif; /* Podemos adicionar uma fonte customizada depois */
+  overflow: hidden; /* Evita scroll duplo com o player fixo */
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: 0.3s;
+}
+
+a:hover {
+  color: var(--text-primary);
+}

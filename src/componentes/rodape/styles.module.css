@@ -1,0 +1,166 @@
+.player {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--player-height);
+  background-color: rgba(19, 19, 38, 0.95); /* Fundo escuro com leve transparência */
+  backdrop-filter: blur(12px); /* Efeito de vidro */
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 32px;
+  z-index: 1000;
+  color: white;
+}
+
+/* --- Info da Faixa --- */
+.trackInfo {
+  display: flex;
+  align-items: center;
+  width: 250px;
+  gap: 16px;
+}
+
+.cover {
+  width: 56px;
+  height: 56px;
+  background-color: #333;
+  border-radius: 6px;
+  background-image: url('https://placehold.co/100x100/purple/white'); /* Placeholder */
+  background-size: cover;
+}
+
+.texts h4 {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.texts p {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.likeBtn {
+  color: var(--text-secondary);
+  font-size: 16px;
+  margin-left: 8px;
+}
+
+/* --- Controles Centrais --- */
+.centerControls {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 600px;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 8px;
+}
+
+.controlBtn {
+  color: var(--text-secondary);
+  font-size: 18px;
+  background: none;
+  border: none;
+  transition: color 0.2s;
+}
+
+.controlBtn:hover {
+  color: white;
+}
+
+.playBtn {
+  width: 35px;
+  height: 35px;
+  background-color: white;
+  border: none;
+  border-radius: 50%;
+  color: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: transform 0.2s;
+}
+
+.playBtn:hover {
+  transform: scale(1.1);
+}
+
+/* Barra de Progresso */
+.progressContainer {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+}
+
+.time {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-family: monospace;
+}
+
+.progressBar {
+  flex: 1;
+  height: 4px;
+  background-color: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  position: relative;
+  cursor: pointer;
+}
+
+.progressFill {
+  width: 30%; /* Progresso fake */
+  height: 100%;
+  background-color: white;
+  border-radius: 2px;
+}
+
+.knob {
+  width: 12px;
+  height: 12px;
+  background-color: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 30%; /* Deve acompanhar a width do fill */
+  transform: translate(-50%, -50%);
+  opacity: 0; /* Só aparece no hover */
+  transition: opacity 0.2s;
+}
+
+.player:hover .knob {
+  opacity: 1;
+}
+
+/* --- Volume --- */
+.volumeControls {
+  width: 250px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+.volumeBar {
+  width: 100px;
+  height: 4px;
+  background-color: rgba(255,255,255,0.1);
+  border-radius: 2px;
+}
+
+.volumeFill {
+  width: 70%;
+  height: 100%;
+  background-color: white;
+  border-radius: 2px;
+}
